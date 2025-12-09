@@ -1,0 +1,2440 @@
+{
+  "Strikes": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "expirDate",
+      "definition": "expiration date"
+    },
+    {
+      "field": "dte",
+      "definition": "days to expiration"
+    },
+    {
+      "field": "strike",
+      "definition": "option strike"
+    },
+    {
+      "field": "stockPrice",
+      "definition": "stock price"
+    },
+    {
+      "field": "callVolume",
+      "definition": "call option volume"
+    },
+    {
+      "field": "callOpenInterest",
+      "definition": "call open interest"
+    },
+    {
+      "field": "callBidSize",
+      "definition": "call bid size"
+    },
+    {
+      "field": "callAskSize",
+      "definition": "call ask size"
+    },
+    {
+      "field": "putVolume",
+      "definition": "put option volume"
+    },
+    {
+      "field": "putOpenInterest",
+      "definition": "put open interest"
+    },
+    {
+      "field": "putBidSize",
+      "definition": "put bid size"
+    },
+    {
+      "field": "putAskSize",
+      "definition": "put ask size"
+    },
+    {
+      "field": "callBidPrice",
+      "definition": "call bid price"
+    },
+    {
+      "field": "callValue",
+      "definition": "call theoretical value based on smooth volatility"
+    },
+    {
+      "field": "callAskPrice",
+      "definition": "call ask price"
+    },
+    {
+      "field": "putBidPrice",
+      "definition": "put bid price"
+    },
+    {
+      "field": "putValue",
+      "definition": "put theoretical value"
+    },
+    {
+      "field": "putAskPrice",
+      "definition": "put ask price"
+    },
+    {
+      "field": "callBidIv",
+      "definition": "call bid implied volatility"
+    },
+    {
+      "field": "callMidIv",
+      "definition": "call mid implied volatility"
+    },
+    {
+      "field": "callAskIv",
+      "definition": "call ask implied volatility"
+    },
+    {
+      "field": "smvVol",
+      "definition": "ORATS final implied Volatility"
+    },
+    {
+      "field": "putBidIv",
+      "definition": "put bid implied volatility"
+    },
+    {
+      "field": "putMidIv",
+      "definition": "put mid implied volatility"
+    },
+    {
+      "field": "putAskIv",
+      "definition": "put ask implied volatility"
+    },
+    {
+      "field": "residualRate",
+      "definition": "implied interest rate data"
+    },
+    {
+      "field": "delta",
+      "definition": "delta"
+    },
+    {
+      "field": "gamma",
+      "definition": "gamma"
+    },
+    {
+      "field": "theta",
+      "definition": "theta"
+    },
+    {
+      "field": "vega",
+      "definition": "vega"
+    },
+    {
+      "field": "rho",
+      "definition": "rho"
+    },
+    {
+      "field": "phi",
+      "definition": "phi"
+    },
+    {
+      "field": "driftlessTheta",
+      "definition": "time decay without taking in drift in underlying"
+    },
+    {
+      "field": "extSmvVol",
+      "definition": "external volatility"
+    },
+    {
+      "field": "extCallValue",
+      "definition": "external call theoretical price"
+    },
+    {
+      "field": "extPutValue",
+      "definition": "external put theoretical price"
+    },
+    {
+      "field": "spotPrice",
+      "definition": "spot price of the index"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Monies Implied": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "expirDate",
+      "definition": "expiration date"
+    },
+    {
+      "field": "stockPrice",
+      "definition": "stock price"
+    },
+    {
+      "field": "riskFreeRate",
+      "definition": "continuous interest (risk-free) rate"
+    },
+    {
+      "field": "yieldRate",
+      "definition": "continuous dividend yield of discrete dividend\u2019s NPV"
+    },
+    {
+      "field": "residualYieldRate",
+      "definition": " adjustment amount for the dividend yield at the .50 call delta -0.055 Implied rate means -5.5%."
+    },
+    {
+      "field": "residualRateSlp",
+      "definition": " slope of the residual rate linear regression. A particular call delta total div yield = div yield + (cdelta - .5) * slope."
+    },
+    {
+      "field": "residualR2",
+      "definition": "r^2 of the residual rate linear regression"
+    },
+    {
+      "field": "confidence",
+      "definition": " portion of the delta range \"covered\" by market data (dependent on the \"width\")"
+    },
+    {
+      "field": "mwVol",
+      "definition": "ATM weighted market width in implied volatility terms"
+    },
+    {
+      "field": "vol100",
+      "definition": "seed volatility at the 100 call delta"
+    },
+    {
+      "field": "vol95",
+      "definition": "seed volatility at the 95 call delta"
+    },
+    {
+      "field": "vol90",
+      "definition": "seed volatility at the 90 call delta"
+    },
+    {
+      "field": "vol85",
+      "definition": "seed volatility at the 85 call delta"
+    },
+    {
+      "field": "vol80",
+      "definition": "seed volatility at the 80 call delta"
+    },
+    {
+      "field": "vol75",
+      "definition": "seed volatility at the 75 call delta"
+    },
+    {
+      "field": "vol70",
+      "definition": "seed volatility at the 70 call delta"
+    },
+    {
+      "field": "vol65",
+      "definition": "seed volatility at the 65 call delta"
+    },
+    {
+      "field": "vol60",
+      "definition": "seed volatility at the 60 call delta"
+    },
+    {
+      "field": "vol55",
+      "definition": "seed volatility at the 55 call delta"
+    },
+    {
+      "field": "vol50",
+      "definition": "seed volatility at the 50 call delta"
+    },
+    {
+      "field": "vol45",
+      "definition": "seed volatility at the 45 call delta"
+    },
+    {
+      "field": "vol40",
+      "definition": "seed volatility at the 40 call delta"
+    },
+    {
+      "field": "vol35",
+      "definition": "seed volatility at the 35 call delta"
+    },
+    {
+      "field": "vol30",
+      "definition": "seed volatility at the 30 call delta"
+    },
+    {
+      "field": "vol25",
+      "definition": "seed volatility at the 25 call delta"
+    },
+    {
+      "field": "vol20",
+      "definition": "seed volatility at the 20 call delta"
+    },
+    {
+      "field": "vol15",
+      "definition": "seed volatility at the 15 call delta"
+    },
+    {
+      "field": "vol10",
+      "definition": "seed volatility at the 10 call delta"
+    },
+    {
+      "field": "vol5",
+      "definition": "seed volatility at the 5 call delta"
+    },
+    {
+      "field": "vol0",
+      "definition": "seed volatility at the 0 call delta"
+    },
+    {
+      "field": "atmiv",
+      "definition": "implied volatility for month 1"
+    },
+    {
+      "field": "slope",
+      "definition": " best-fit regression line through the strike. volatilities adjusted to the tangent slope at the 50 delta."
+    },
+    {
+      "field": "deriv",
+      "definition": " derivative or curvature of the monthly strikes at 28 day interpolated"
+    },
+    {
+      "field": "fit",
+      "definition": "the at the money monthly fit volatility"
+    },
+    {
+      "field": "spotPrice",
+      "definition": "spot price of the index"
+    },
+    {
+      "field": "calVol",
+      "definition": "smoothed at-the-money term structure implied volatility"
+    },
+    {
+      "field": "unadjVol",
+      "definition": " smoothed at-the-money term structure implied volatility taking out the earnings effect"
+    },
+    {
+      "field": "earnEffect",
+      "definition": "market implied earnings effect"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Monies Forecast": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "expirDate",
+      "definition": "expiration date"
+    },
+    {
+      "field": "stockPrice",
+      "definition": "stock price"
+    },
+    {
+      "field": "riskFreeRate",
+      "definition": "continuous interest (risk-free) rate"
+    },
+    {
+      "field": "vol100",
+      "definition": "seed volatility at the 100 call delta"
+    },
+    {
+      "field": "vol95",
+      "definition": "seed volatility at the 95 call delta"
+    },
+    {
+      "field": "vol90",
+      "definition": "seed volatility at the 90 call delta"
+    },
+    {
+      "field": "vol85",
+      "definition": "seed volatility at the 85 call delta"
+    },
+    {
+      "field": "vol80",
+      "definition": "seed volatility at the 80 call delta"
+    },
+    {
+      "field": "vol75",
+      "definition": "seed volatility at the 75 call delta"
+    },
+    {
+      "field": "vol70",
+      "definition": "seed volatility at the 70 call delta"
+    },
+    {
+      "field": "vol65",
+      "definition": "seed volatility at the 65 call delta"
+    },
+    {
+      "field": "vol60",
+      "definition": "seed volatility at the 60 call delta"
+    },
+    {
+      "field": "vol55",
+      "definition": "seed volatility at the 55 call delta"
+    },
+    {
+      "field": "vol50",
+      "definition": "seed volatility at the 50 call delta"
+    },
+    {
+      "field": "vol45",
+      "definition": "seed volatility at the 45 call delta"
+    },
+    {
+      "field": "vol40",
+      "definition": "seed volatility at the 40 call delta"
+    },
+    {
+      "field": "vol35",
+      "definition": "seed volatility at the 35 call delta"
+    },
+    {
+      "field": "vol30",
+      "definition": "seed volatility at the 30 call delta"
+    },
+    {
+      "field": "vol25",
+      "definition": "seed volatility at the 25 call delta"
+    },
+    {
+      "field": "vol20",
+      "definition": "seed volatility at the 20 call delta"
+    },
+    {
+      "field": "vol15",
+      "definition": "seed volatility at the 15 call delta"
+    },
+    {
+      "field": "vol10",
+      "definition": "seed volatility at the 10 call delta"
+    },
+    {
+      "field": "vol5",
+      "definition": "seed volatility at the 5 call delta"
+    },
+    {
+      "field": "vol0",
+      "definition": "seed volatility at the 0 call delta"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Summaries": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "stockPrice",
+      "definition": "stock price"
+    },
+    {
+      "field": "annActDiv",
+      "definition": "annual dividend from the next year of expected dividends"
+    },
+    {
+      "field": "annIdiv",
+      "definition": "annual implied dividend given options prices put call parity"
+    },
+    {
+      "field": "borrow30",
+      "definition": " implied hard-to-borrow interest rate at 30 days to expiration given options prices put call parity"
+    },
+    {
+      "field": "borrow2y",
+      "definition": " implied hard-to-borrow interest rate at two years to expiration given options prices put call parity"
+    },
+    {
+      "field": "confidence",
+      "definition": " total weighted confidence from the monthly implied volatilities derived from each month\u2019s number of options and bid ask width of the options markets"
+    },
+    {
+      "field": "exErnIv10d",
+      "definition": " implied 10 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv20d",
+      "definition": " implied 20 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv30d",
+      "definition": " implied 30 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv60d",
+      "definition": " implied 60 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv90d",
+      "definition": " implied 90 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv6m",
+      "definition": " implied 6 month interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv1y",
+      "definition": " implied one year interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "ieeEarnEffect",
+      "definition": " implied earnings effect (percentage of expected normal move) to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "impliedMove",
+      "definition": " percentage stock move in the implied earnings effect to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "impliedNextDiv",
+      "definition": "next implied dividend given options prices put call parity"
+    },
+    {
+      "field": "iv10d",
+      "definition": "10 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv20d",
+      "definition": "20 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv30d",
+      "definition": "30 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv60d",
+      "definition": "60 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv90d",
+      "definition": "90 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv6m",
+      "definition": "6 month interpolated implied volatility"
+    },
+    {
+      "field": "iv1y",
+      "definition": "one year interpolated implied volatility"
+    },
+    {
+      "field": "mwAdj30",
+      "definition": " ATM weighted market width in implied volatility terms interpolated to 30 calendar days to expiration"
+    },
+    {
+      "field": "mwAdj2y",
+      "definition": " ATM weighted market width in implied volatility terms interpolated to 2 years to expiration"
+    },
+    {
+      "field": "nextDiv",
+      "definition": "next dividend amount"
+    },
+    {
+      "field": "rDrv30",
+      "definition": " derivative or curvature of the monthly strikes at 30 day interpolated. The derivative is the change in the slope for every 10 delta increase in the call delta"
+    },
+    {
+      "field": "rDrv2y",
+      "definition": "derivative infinite implied"
+    },
+    {
+      "field": "rSlp30",
+      "definition": " best-fit regression line through the strike volatilities adjusted to the tangent slope at the 50 delta. The slope is the change in the implied volatility for every 10 delta increase in the call delta"
+    },
+    {
+      "field": "rSlp2y",
+      "definition": "implied infinite slope"
+    },
+    {
+      "field": "rVol30",
+      "definition": "implied volatility at 30 days interpolated"
+    },
+    {
+      "field": "rVol2y",
+      "definition": "implied volatility at 2 year interpolated"
+    },
+    {
+      "field": "rip",
+      "definition": "dollar amount of options to start ignoring in delta calculation"
+    },
+    {
+      "field": "riskFree30",
+      "definition": " continuous interest (risk-free) rate interpolated to 30 calendar days to expiration"
+    },
+    {
+      "field": "riskFree2y",
+      "definition": " continuous interest (risk-free) rate interpolated to 2 years to expiration"
+    },
+    {
+      "field": "skewing",
+      "definition": " Skewing is the difference between rVol30 and adjusted rVol2y where sqrtMinDays is 45 * 0.5. ((rVol30 - rVol2y * (1 - 1/sqrtMinDays)) * sqrtMinDays)"
+    },
+    {
+      "field": "contango",
+      "definition": " short-term contango of at-the-money implied volatilities ex-earnings"
+    },
+    {
+      "field": "totalErrorConf",
+      "definition": " total weighted squared error times the confidence in the monthly implied volatility"
+    },
+    {
+      "field": "dlt5Iv10d",
+      "definition": "10 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv20d",
+      "definition": "20 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv30d",
+      "definition": "30 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv60d",
+      "definition": "60 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv90d",
+      "definition": "90 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv6m",
+      "definition": "180 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "dlt5Iv1y",
+      "definition": "365 calendar day interpolated implied volatility at the 5 delta"
+    },
+    {
+      "field": "exErnDlt5Iv10d",
+      "definition": " 10 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv20d",
+      "definition": " 20 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv30d",
+      "definition": " 30 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv60d",
+      "definition": " 60 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv90d",
+      "definition": " 90 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv6m",
+      "definition": " 180 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt5Iv1y",
+      "definition": " 365 calendar day interpolated implied volatility at the 5 delta with earnings effects removed"
+    },
+    {
+      "field": "dlt25Iv10d",
+      "definition": "10 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv20d",
+      "definition": "20 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv30d",
+      "definition": "30 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv60d",
+      "definition": "60 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv90d",
+      "definition": "90 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv6m",
+      "definition": "180 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "dlt25Iv1y",
+      "definition": "365 calendar day interpolated implied volatility at the 25 delta"
+    },
+    {
+      "field": "exErnDlt25Iv10d",
+      "definition": " 10 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv20d",
+      "definition": " 20 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv30d",
+      "definition": " 30 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv60d",
+      "definition": " 60 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv90d",
+      "definition": " 90 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv6m",
+      "definition": " 180 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt25Iv1y",
+      "definition": " 365 calendar day interpolated implied volatility at the 25 delta with earnings effects removed"
+    },
+    {
+      "field": "dlt75Iv10d",
+      "definition": "10 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv20d",
+      "definition": "20 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv30d",
+      "definition": "30 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv60d",
+      "definition": "60 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv90d",
+      "definition": "90 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv6m",
+      "definition": "180 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "dlt75Iv1y",
+      "definition": "365 calendar day interpolated implied volatility at the 75 delta"
+    },
+    {
+      "field": "exErnDlt75Iv10d",
+      "definition": " 10 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv20d",
+      "definition": " 20 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv30d",
+      "definition": " 30 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv60d",
+      "definition": " 40 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv90d",
+      "definition": " 50 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv6m",
+      "definition": " 180 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt75Iv1y",
+      "definition": " 365 calendar day interpolated implied volatility at the 75 delta with earnings effects removed"
+    },
+    {
+      "field": "dlt95Iv10d",
+      "definition": "10 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv20d",
+      "definition": "20 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv30d",
+      "definition": "30 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv60d",
+      "definition": "60 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv90d",
+      "definition": "90 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv6m",
+      "definition": "180 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "dlt95Iv1y",
+      "definition": "365 calendar day interpolated implied volatility at the 95 delta"
+    },
+    {
+      "field": "exErnDlt95Iv10d",
+      "definition": " 10 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv20d",
+      "definition": " 20 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv30d",
+      "definition": " 30 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv60d",
+      "definition": " 60 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv90d",
+      "definition": " 90 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv6m",
+      "definition": " 180 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "exErnDlt95Iv1y",
+      "definition": " 365 calendar day interpolated implied volatility at the 95 delta with earnings effects removed"
+    },
+    {
+      "field": "fwd30_20",
+      "definition": " The forward volatility extracted from the 30 day and 20 day implied volatility"
+    },
+    {
+      "field": "fwd60_30",
+      "definition": " The forward volatility extracted from the 60 day and 30 day implied volatility"
+    },
+    {
+      "field": "fwd90_60",
+      "definition": " The forward volatility extracted from the 90 day and 60 day implied volatility"
+    },
+    {
+      "field": "fwd180_90",
+      "definition": " The forward volatility extracted from the 180 day and 90 day implied volatility"
+    },
+    {
+      "field": "fwd90_30",
+      "definition": " The forward volatility extracted from the 90 day and 30 day implied volatility"
+    },
+    {
+      "field": "fexErn30_20",
+      "definition": " The forward ex-earnings volatility extracted from the 30 day and 20 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fexErn60_30",
+      "definition": " The forward ex-earnings volatility extracted from the 60 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fexErn90_60",
+      "definition": " The forward ex-earnings volatility extracted from the 90 day and 60 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fexErn180_90",
+      "definition": " The forward ex-earnings volatility extracted from the 180 day and 90 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fexErn90_30",
+      "definition": " The forward ex-earnings volatility extracted from the 90 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "ffwd30_20",
+      "definition": " The flat forward volatility extracted from the 30 day and 20 day implied volatility"
+    },
+    {
+      "field": "ffwd60_30",
+      "definition": " The flat forward volatility extracted from the 60 day and 30 day implied volatility"
+    },
+    {
+      "field": "ffwd90_60",
+      "definition": " The flat forward volatility extracted from the 90 day and 60 day implied volatility"
+    },
+    {
+      "field": "ffwd180_90",
+      "definition": " The flat forward volatility extracted from the 180 day and 90 day implied volatility"
+    },
+    {
+      "field": "ffwd90_30",
+      "definition": " The flat forward volatility extracted from the 90 day and 30 day implied volatility"
+    },
+    {
+      "field": "ffexErn30_20",
+      "definition": " The flat forward ex-earnings volatility extracted from the 30 day and 20 day implied ex-earnings volatility"
+    },
+    {
+      "field": "ffexErn60_30",
+      "definition": " The flat forward ex-earnings volatility extracted from the 60 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "ffexErn90_60",
+      "definition": " The flat forward ex-earnings volatility extracted from the 90 day and 60 day implied ex-earnings volatility"
+    },
+    {
+      "field": "ffexErn180_90",
+      "definition": " The flat forward ex-earnings volatility extracted from the 180 day and 90 day implied ex-earnings volatility"
+    },
+    {
+      "field": "ffexErn90_30",
+      "definition": " The flat forward ex-earnings volatility extracted from the 90 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fbfwd30_20",
+      "definition": " The flat forward volatility divided by the forward volatility both extracted from the 30 day and 20 day implied volatility"
+    },
+    {
+      "field": "fbfwd60_30",
+      "definition": " The flat forward volatility divided by the forward volatility both extracted from the 60 day and 30 day implied volatility"
+    },
+    {
+      "field": "fbfwd90_60",
+      "definition": " The flat forward volatility divided by the forward volatility both extracted from the 90 day and 60 day implied volatility"
+    },
+    {
+      "field": "fbfwd180_90",
+      "definition": " The flat forward volatility divided by the forward volatility both extracted from the 180 day and 90 day implied volatility"
+    },
+    {
+      "field": "fbfwd90_30",
+      "definition": " The flat forward volatility divided by the forward volatility both extracted from the 90 day and 30 day implied volatility"
+    },
+    {
+      "field": "fbfexErn30_20",
+      "definition": " The flat forward ex-earnings volatility divided by the forward ex-earnings volatility both extracted from the 30 day and 20 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fbfexErn60_30",
+      "definition": " The flat forward ex-earnings volatility divided by the forward ex-earnings volatility both extracted from the 60 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fbfexErn90_60",
+      "definition": " The flat forward ex-earnings volatility divided by the forward ex-earnings volatility both extracted from the 90 day and 60 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fbfexErn180_90",
+      "definition": " The flat forward ex-earnings volatility divided by the forward ex-earnings volatility both extracted from the 180 day and 90 day implied ex-earnings volatility"
+    },
+    {
+      "field": "fbfexErn90_30",
+      "definition": " The flat forward ex-earnings volatility divided by the forward ex-earnings volatility both extracted from the 90 day and 30 day implied ex-earnings volatility"
+    },
+    {
+      "field": "impliedEarningsMove",
+      "definition": " percentage stock move in the implied earnings effect to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Cores": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "assetType",
+      "definition": " characterizes stock as easy-to-borrow (ETB), hard-to-borrow (HTB), dividend paying, stock ETF or Index with these codes: 0 - ETB_NO_DIV 1 - HTB 2 - HTB_DIV_PAYING 3 - ETB_DIV_PAYING 4 - INDEX 5 - ETF 6 - VIX_STYLE_EX 7 - ETF_QDIV_ON_EX 8 - ETF_MDIV_ON_EX 9 - INDEX_AMER_EX"
+    },
+    {
+      "field": "priorCls",
+      "definition": "closing price on the prior trading day"
+    },
+    {
+      "field": "pxAtmIv",
+      "definition": "stock price taken at time of IV calculation"
+    },
+    {
+      "field": "mktCap",
+      "definition": " market capitalization (shares outstanding * stock price) (in 000s)"
+    },
+    {
+      "field": "cVolu",
+      "definition": " today\u2019s call option volume for all strikes for the current trading day"
+    },
+    {
+      "field": "cOi",
+      "definition": "total call open interest"
+    },
+    {
+      "field": "pVolu",
+      "definition": "today\u2019s put option volume for all strikes"
+    },
+    {
+      "field": "pOi",
+      "definition": "total put open interest"
+    },
+    {
+      "field": "orFcst20d",
+      "definition": " ORATS forecast of stock volatility for the next 20 days based on data with earnings taken out. The forecasts of the next 20 trading days of statistical/historical volatility are developed using short term ex-earnings historical volatility; ex earnings implied volatility and the IV HV relationships, related ETF HV IV relationships"
+    },
+    {
+      "field": "orIvFcst20d",
+      "definition": " ORATS forecast of implied volatility in 20 days with earnings taken out. Could be compared to ORATS 20d IV implied volatility.The forecasts of the implied volatility in 20 trading days are developed using ex-earnings historical volatility; ex earnings implied volatility and the IV HV relationships, related ETF HV IV relationships"
+    },
+    {
+      "field": "orFcstInf",
+      "definition": " ORATS forecast of the infinite implied volatility. Could be compared to actual implied volatility or actual infinite. The forecasts of the two year implied volatility are developed using long term ex-earnings historical volatility, ex-earnings implied volatility and the IV HV relationships, related ETF HV IV relationships"
+    },
+    {
+      "field": "orIvXern20d",
+      "definition": " 20 business day interpolated implied option volatility with earnings effect taken out (orIvXern)"
+    },
+    {
+      "field": "orIvXernInf",
+      "definition": " ORATS long term implied volatility parameter solve of term structure at 2 year out with 30 calendar day parameter and earnings effect out"
+    },
+    {
+      "field": "iv200Ma",
+      "definition": " 200 day moving average of the ORATS 20day ex-earn implied volatility"
+    },
+    {
+      "field": "atmIvM1",
+      "definition": "implied volatility for the first standard expiration"
+    },
+    {
+      "field": "atmFitIvM1",
+      "definition": " the at-the-money monthly fit volatility for month 1 using the term structure of the forecast and the implied at-the-money volatility"
+    },
+    {
+      "field": "atmFcstIvM1",
+      "definition": " forecast of volatility for month 1 using the ex-earnings forecast plus the earnings effect at this days to expiration"
+    },
+    {
+      "field": "dtExM1",
+      "definition": " days to expiration in month 1 standard expiration (not weekly or quarterly expirations)"
+    },
+    {
+      "field": "atmIvM2",
+      "definition": "implied volatility for month 2"
+    },
+    {
+      "field": "atmFitIvM2",
+      "definition": "at-the-money monthly fit volatility for month 2"
+    },
+    {
+      "field": "atmFcstIvM2",
+      "definition": "forecast of volatility for month 2"
+    },
+    {
+      "field": "dtExM2",
+      "definition": "days to expiration in month 2"
+    },
+    {
+      "field": "atmIvM3",
+      "definition": "implied volatility for month 3"
+    },
+    {
+      "field": "atmFitIvM3",
+      "definition": "at-the-money monthly fit volatility for month 3"
+    },
+    {
+      "field": "atmFcstIvM3",
+      "definition": "forecast of volatility for month 3"
+    },
+    {
+      "field": "dtExM3",
+      "definition": "days to expiration in month 3"
+    },
+    {
+      "field": "atmIvM4",
+      "definition": "implied volatility for month 4"
+    },
+    {
+      "field": "atmFitIvM4",
+      "definition": "at-the-money monthly fit volatility for month 4"
+    },
+    {
+      "field": "atmFcstIvM4",
+      "definition": "forecast of volatility for month 4"
+    },
+    {
+      "field": "dtExM4",
+      "definition": "days to expiration in month 4"
+    },
+    {
+      "field": "iRate5wk",
+      "definition": "short term risk-free interest rate from treasuries"
+    },
+    {
+      "field": "iRateLt",
+      "definition": "long term risk-free interest rate from treasuries"
+    },
+    {
+      "field": "px1kGam",
+      "definition": "estimated cost of 1000 gamma per day for 30-day options"
+    },
+    {
+      "field": "volOfVol",
+      "definition": " annualized standard deviation of daily (1day ORATS intraday vol) statistical volatility for one year"
+    },
+    {
+      "field": "volOfIvol",
+      "definition": " annualized standard deviation of the ORATS ex-earnings 30 day implied."
+    },
+    {
+      "field": "slope",
+      "definition": " best-fit regression line through the strike volatilities adjusted to the tangent slope at the 50 delta. The slope is the change in the implied volatility for every 10 delta increase in the call delta"
+    },
+    {
+      "field": "slopeInf",
+      "definition": "implied infinite slope"
+    },
+    {
+      "field": "slopeFcst",
+      "definition": " ORATS forecast of the slope of implied volatility skew. Could be compared to the actual slope"
+    },
+    {
+      "field": "slopeFcstInf",
+      "definition": "slope forecast infinite"
+    },
+    {
+      "field": "deriv",
+      "definition": " derivative or curvature of the monthly strikes at 30 day interpolated. The derivative is the change in the slope for every 10 delta increase in the call delta"
+    },
+    {
+      "field": "derivInf",
+      "definition": "derivative infinite implied"
+    },
+    {
+      "field": "derivFcst",
+      "definition": "forecast derivative at 30 day interpolated"
+    },
+    {
+      "field": "derivFcstInf",
+      "definition": "forecast infinite derivative"
+    },
+    {
+      "field": "mktWidthVol",
+      "definition": " market width in implied vol points at the interpolated 30 days to expiration"
+    },
+    {
+      "field": "mktWidthVolInf",
+      "definition": " market width in implied vol points at the interpolated 2 years to expiration"
+    },
+    {
+      "field": "cAddPrem",
+      "definition": "deprecated item."
+    },
+    {
+      "field": "pAddPrem",
+      "definition": "deprecated item."
+    },
+    {
+      "field": "rip",
+      "definition": "dollar amount of options to start ignoring in delta calculation"
+    },
+    {
+      "field": "ivEarnReturn",
+      "definition": " average of the volatility day of and day after earnings / implied day before divided by implied day before / implied day after"
+    },
+    {
+      "field": "fcstR2",
+      "definition": " goodness of fit of the 20-day forecast to the 20-day future statistical volatility"
+    },
+    {
+      "field": "fcstR2Imp",
+      "definition": " goodness of fit of the implied forecast vs actual implied in 20 days"
+    },
+    {
+      "field": "hiHedge",
+      "definition": "deprecated item"
+    },
+    {
+      "field": "loHedge",
+      "definition": "deprecated item"
+    },
+    {
+      "field": "stkVolu",
+      "definition": "total stock volume for an underlyer"
+    },
+    {
+      "field": "avgOptVolu20d",
+      "definition": " average for the last 20 days of total options volume for the symbol"
+    },
+    {
+      "field": "sector",
+      "definition": "sector as derived by cusip number"
+    },
+    {
+      "field": "orHv1d",
+      "definition": "1-day historical intraday volatility"
+    },
+    {
+      "field": "orHv5d",
+      "definition": "5-day historical intraday volatility"
+    },
+    {
+      "field": "orHv10d",
+      "definition": "10-day historical intraday volatility"
+    },
+    {
+      "field": "orHv20d",
+      "definition": "20-day historical intraday volatility"
+    },
+    {
+      "field": "orHv60d",
+      "definition": "60-day historical intraday volatility"
+    },
+    {
+      "field": "orHv90d",
+      "definition": "90-day historical intraday volatility"
+    },
+    {
+      "field": "orHv120d",
+      "definition": "120-day historical intraday volatility"
+    },
+    {
+      "field": "orHv252d",
+      "definition": "252-day historical intraday volatility"
+    },
+    {
+      "field": "orHv500d",
+      "definition": "500-day historical intraday volatility"
+    },
+    {
+      "field": "orHv1000d",
+      "definition": "1000-day historical intraday volatility"
+    },
+    {
+      "field": "clsHv5d",
+      "definition": "5-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv10d",
+      "definition": "10-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv20d",
+      "definition": "20-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv60d",
+      "definition": "60-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv90d",
+      "definition": "90-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv120d",
+      "definition": "120-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv252d",
+      "definition": "252-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv500d",
+      "definition": "500-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv1000d",
+      "definition": "1000-day historical close to close volatility"
+    },
+    {
+      "field": "iv20d",
+      "definition": "20 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv30d",
+      "definition": "30 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv60d",
+      "definition": "60 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv90d",
+      "definition": "90 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv6m",
+      "definition": "6 month interpolated implied volatility"
+    },
+    {
+      "field": "clsPx1w",
+      "definition": "stock price at the prior week (5 trading days ago)"
+    },
+    {
+      "field": "stkPxChng1wk",
+      "definition": "stock price change over the prior week (5 trading days)"
+    },
+    {
+      "field": "clsPx1m",
+      "definition": "stock price at the prior month (21 trading days ago)"
+    },
+    {
+      "field": "stkPxChng1m",
+      "definition": "stock price change over the prior month (21 trading days)"
+    },
+    {
+      "field": "clsPx6m",
+      "definition": "stock price at the prior 6 months (252/2) trading days ago"
+    },
+    {
+      "field": "stkPxChng6m",
+      "definition": "stock price change over the prior 6 months (252/2) trading days"
+    },
+    {
+      "field": "clsPx1y",
+      "definition": "stock price at the prior year (252 trading days ago)"
+    },
+    {
+      "field": "stkPxChng1y",
+      "definition": "stock price change over the prior year (252 trading days)"
+    },
+    {
+      "field": "divFreq",
+      "definition": "number of dividends per year"
+    },
+    {
+      "field": "divYield",
+      "definition": "annualized dividends divided by stock price"
+    },
+    {
+      "field": "divGrwth",
+      "definition": "slope of the forecasted dividends annualized"
+    },
+    {
+      "field": "divDate",
+      "definition": "next dividend date is available through another subscription"
+    },
+    {
+      "field": "divAmt",
+      "definition": "dividend amount."
+    },
+    {
+      "field": "nextErn",
+      "definition": "next earnings date is available through another subscription"
+    },
+    {
+      "field": "nextErnTod",
+      "definition": "deprecated item"
+    },
+    {
+      "field": "lastErn",
+      "definition": "last earnings date"
+    },
+    {
+      "field": "lastErnTod",
+      "definition": " time of day earnings released: Before-2, After-3, During-4, Unknown-1"
+    },
+    {
+      "field": "absAvgErnMv",
+      "definition": " average Earnings Move percentage: an average of the absolute values of the stock price moves corresponding to the time of the next earnings announcement"
+    },
+    {
+      "field": "impliedIee",
+      "definition": " market implied earnings effect is found by solving for a term structure equation where the earnings effects adjust the months affected by earnings"
+    },
+    {
+      "field": "daysToNextErn",
+      "definition": "deprecated item."
+    },
+    {
+      "field": "tkOver",
+      "definition": "0 - Not a takeover. 1 - A takeover or rumored takeover stock"
+    },
+    {
+      "field": "etfIncl",
+      "definition": "ETFs where the symbol is a component pipe delimited if multiple"
+    },
+    {
+      "field": "bestEtf",
+      "definition": "closest SPDR Sector ETF (default to SPY or RUT if none)"
+    },
+    {
+      "field": "sectorName",
+      "definition": "short name of the sector"
+    },
+    {
+      "field": "correlSpy1m",
+      "definition": " ORATS 30 day implied volatility ex-earnings (orIvXern) correlation with SPY one month"
+    },
+    {
+      "field": "correlSpy1y",
+      "definition": " ORATS 30 day implied volatility ex-earnings (orIvXern) correlation with SPY one year"
+    },
+    {
+      "field": "correlEtf1m",
+      "definition": " orIvXern correlation with the Best ETF 30 day IV over the last month"
+    },
+    {
+      "field": "correlEtf1y",
+      "definition": " orIvXern correlation with the SPDR Sector ETF 30 day IV over the last year"
+    },
+    {
+      "field": "beta1m",
+      "definition": "short term price beta with SPY for 30 calendar days"
+    },
+    {
+      "field": "beta1y",
+      "definition": "long term price beta, 365 calendar days"
+    },
+    {
+      "field": "ivPctile1m",
+      "definition": "percentile of the current orIvXern vs. month range"
+    },
+    {
+      "field": "ivPctile1y",
+      "definition": "percentile of the current orIvXern vs. year range"
+    },
+    {
+      "field": "ivPctileSpy",
+      "definition": "percentile of the current orIvXern / SPY vs. year range"
+    },
+    {
+      "field": "ivPctileEtf",
+      "definition": "percentile of the current ETF orIvXern vs. year range"
+    },
+    {
+      "field": "ivStdvMean",
+      "definition": "number of stdevs the orIvXern is away from mean for the year"
+    },
+    {
+      "field": "ivStdv1y",
+      "definition": "standard deviation of the orIvXern for the year"
+    },
+    {
+      "field": "ivSpyRatio",
+      "definition": "orIvXern divided by SPY 30 day ORATS implied volatility"
+    },
+    {
+      "field": "ivSpyRatioAvg1m",
+      "definition": " orIvXern divided by SPY 30 day ORATS implied volatility 30 day average"
+    },
+    {
+      "field": "ivSpyRatioAvg1y",
+      "definition": " orIvXern divided by SPY 30 day ORATS implied volatility one year average"
+    },
+    {
+      "field": "ivSpyRatioStdv1y",
+      "definition": " orIvXern divided by SPY 30 day ORATS implied volatility one year standard deviation"
+    },
+    {
+      "field": "ivEtfRatio",
+      "definition": "orIvXern divided by ETF 30 day ORATS implied volatility"
+    },
+    {
+      "field": "ivEtfRatioAvg1m",
+      "definition": " orIvXern divided by ETF 30 day ORATS implied volatility 30 day average"
+    },
+    {
+      "field": "ivEtfRatioAvg1y",
+      "definition": " orIvXern divided by ETF 30 day ORATS implied volatility one year average"
+    },
+    {
+      "field": "ivEtFratioStdv1y",
+      "definition": " orIvXern divided by ETF 30 day ORATS implied volatility one year standard deviation"
+    },
+    {
+      "field": "ivHvXernRatio",
+      "definition": "orIvXern / orHvXern20d Ratio"
+    },
+    {
+      "field": "ivHvXernRatio1m",
+      "definition": "orIvXern / orHvXern20d Ratio vs monthly average"
+    },
+    {
+      "field": "ivHvXernRatio1y",
+      "definition": "orIvXern / orHvXern20d Ratio vs yearly average"
+    },
+    {
+      "field": "ivHvXernRatioStdv1y",
+      "definition": "orIvXern / orHvXern20d Ratio vs yearly range standard deviation"
+    },
+    {
+      "field": "etfIvHvXernRatio",
+      "definition": " orIvXern / orHvXern20d Ratio divided by ETF 30day implied / orHv20d ratio."
+    },
+    {
+      "field": "etfIvHvXernRatio1m",
+      "definition": " orIvXern / orHvXern20d Ratio divided by ETF 30day implied / orHv20d ratio month average."
+    },
+    {
+      "field": "etfIvHvXernRatio1y",
+      "definition": " orIvXern / orHvXern20d Ratio divided by ETF 30day implied / orHv20d ratio year average"
+    },
+    {
+      "field": "etfIvHvXernRatioStdv1y",
+      "definition": " orIvXern / orHvXern20d Ratio divided by ETF 30day implied / orHv20d ratio year standard deviation"
+    },
+    {
+      "field": "slopepctile",
+      "definition": "one-year percentile for the slope"
+    },
+    {
+      "field": "slopeavg1m",
+      "definition": "slope average for trailing month"
+    },
+    {
+      "field": "slopeavg1y",
+      "definition": "slope average for trailing year"
+    },
+    {
+      "field": "slopeStdv1y",
+      "definition": "standard deviation of the Slope"
+    },
+    {
+      "field": "etfSlopeRatio",
+      "definition": "slope divided by ETF slope current"
+    },
+    {
+      "field": "etfSlopeRatioAvg1m",
+      "definition": "slope divided by ETF slope month average"
+    },
+    {
+      "field": "etfSlopeRatioAvg1y",
+      "definition": "slope divided by ETF slope year average"
+    },
+    {
+      "field": "etfSlopeRatioAvgStdv1y",
+      "definition": "slope divided by ETF slope year standard deviation"
+    },
+    {
+      "field": "impliedR2",
+      "definition": " regression formula goodness of fit of the 30 day ORATS implied volatility to the 20 day future statistical ex-earnings volatility"
+    },
+    {
+      "field": "contango",
+      "definition": " short-term contango of at-the-money implied volatilities ex-earnings"
+    },
+    {
+      "field": "nextDiv",
+      "definition": "next dividend amount"
+    },
+    {
+      "field": "impliedNextDiv",
+      "definition": "next implied dividend given options prices put call parity"
+    },
+    {
+      "field": "annActDiv",
+      "definition": "annual dividend from the next year of expected dividends"
+    },
+    {
+      "field": "annIdiv",
+      "definition": "annual implied dividend given options prices put call parity"
+    },
+    {
+      "field": "borrow30",
+      "definition": " implied hard-to-borrow interest rate at 30 days to expiration given options prices put call parity"
+    },
+    {
+      "field": "borrow2yr",
+      "definition": " implied hard-to-borrow interest rate at two years to expiration given options prices put call parity"
+    },
+    {
+      "field": "error",
+      "definition": " total weighted squared error times the confidence in the monthly implied volatility"
+    },
+    {
+      "field": "confidence",
+      "definition": " total weighted confidence from the monthly implied volatilities derived from each month\u2019s number of options and bid ask width of the options markets"
+    },
+    {
+      "field": "pxCls",
+      "definition": "underlying price at the last close"
+    },
+    {
+      "field": "wksNextErn",
+      "definition": " number of weeks until the next earnings announcement"
+    },
+    {
+      "field": "nextErnTod",
+      "definition": "deprecated item"
+    },
+    {
+      "field": "ernMnth",
+      "definition": "deprecated item"
+    },
+    {
+      "field": "avgOptVolu20d",
+      "definition": "average option volume for all strikes over the last 20 days"
+    },
+    {
+      "field": "oi",
+      "definition": "total open interest for all strikes."
+    },
+    {
+      "field": "atmIvM1",
+      "definition": " at-the-money implied volatility for month 1 interpolated using strikes weighted to at-the-money"
+    },
+    {
+      "field": "dtExM1",
+      "definition": "days to expiration for month 1"
+    },
+    {
+      "field": "atmIvM2",
+      "definition": "at-the-money implied volatility for month 2"
+    },
+    {
+      "field": "dtExm2",
+      "definition": "Days to expiration for month 2"
+    },
+    {
+      "field": "atmIvM3",
+      "definition": "at-the-money implied volatility for month 3"
+    },
+    {
+      "field": "dtExM3",
+      "definition": "days to expiration for month 3"
+    },
+    {
+      "field": "atmIvM4",
+      "definition": "at-the-money implied volatility for month 4"
+    },
+    {
+      "field": "dtExM4",
+      "definition": "days to expiration for month 4"
+    },
+    {
+      "field": "straPxM1",
+      "definition": "straddle price for month 1 closest to the money strikes"
+    },
+    {
+      "field": "straPxM2",
+      "definition": "straddle price for month 2"
+    },
+    {
+      "field": "smoothStraPxM1",
+      "definition": " straddle ORATS smooth theo for month 1 based on a smoothed line through all strikes"
+    },
+    {
+      "field": "smoothStrPxM2",
+      "definition": "straddle ORATS smooth theo for month 2"
+    },
+    {
+      "field": "fcstStraPxM1",
+      "definition": "straddle ORATS Forecast theo for month 1"
+    },
+    {
+      "field": "fcstStraPxM2",
+      "definition": "straddle ORATS Forecast theo for month 2"
+    },
+    {
+      "field": "loStrikeM1",
+      "definition": "low strike of the straddle or strangle for month 1"
+    },
+    {
+      "field": "hiStrikeM1",
+      "definition": "high strike of the straddle or strangle for month 1"
+    },
+    {
+      "field": "loStrikeM2",
+      "definition": "low strike of the straddle or strangle for month 2"
+    },
+    {
+      "field": "hiStrikeM2",
+      "definition": "high strike of the straddle or strangle for month 2"
+    },
+    {
+      "field": "ernDate1",
+      "definition": "historical earnings date back 1"
+    },
+    {
+      "field": "ernDate2",
+      "definition": "historical earnings date back 2"
+    },
+    {
+      "field": "ernDate3",
+      "definition": "historical earnings date back 3"
+    },
+    {
+      "field": "ernDate4",
+      "definition": "historical earnings date back 4"
+    },
+    {
+      "field": "ernDate5",
+      "definition": "historical earnings date back 5"
+    },
+    {
+      "field": "ernDate6",
+      "definition": "historical earnings date back 6"
+    },
+    {
+      "field": "ernDate7",
+      "definition": "historical earnings date back 7"
+    },
+    {
+      "field": "ernDate8",
+      "definition": "historical earnings date back 8"
+    },
+    {
+      "field": "ernDate9",
+      "definition": "historical earnings date back 9"
+    },
+    {
+      "field": "ernDate10",
+      "definition": "historical earnings date back 10"
+    },
+    {
+      "field": "ernDate11",
+      "definition": "historical earnings date back 11"
+    },
+    {
+      "field": "ernDate12",
+      "definition": "historical earnings date back 12"
+    },
+    {
+      "field": "ernMv1",
+      "definition": "percentage move for earnings date back 1"
+    },
+    {
+      "field": "ernMv2",
+      "definition": "percentage move for earnings date back 2"
+    },
+    {
+      "field": "ernMv3",
+      "definition": "percentage move for earnings date back 3"
+    },
+    {
+      "field": "ernMv4",
+      "definition": "percentage move for earnings date back 4"
+    },
+    {
+      "field": "ernMv5",
+      "definition": "percentage move for earnings date back 5"
+    },
+    {
+      "field": "ernMv6",
+      "definition": "percentage move for earnings date back 6"
+    },
+    {
+      "field": "ernMv7",
+      "definition": "percentage move for earnings date back 7"
+    },
+    {
+      "field": "ernMv8",
+      "definition": "percentage move for earnings date back 8"
+    },
+    {
+      "field": "ernMv9",
+      "definition": "percentage move for earnings date back 9"
+    },
+    {
+      "field": "ernMv10",
+      "definition": "percentage move for earnings date back 10"
+    },
+    {
+      "field": "ernMv11",
+      "definition": "percentage move for earnings date back 11"
+    },
+    {
+      "field": "ernMv12",
+      "definition": "percentage move for earnings date back 12"
+    },
+    {
+      "field": "ernStraPct1",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 1"
+    },
+    {
+      "field": "ernStraPct2",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 2"
+    },
+    {
+      "field": "ernStraPct3",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 3"
+    },
+    {
+      "field": "ernStraPct4",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 4"
+    },
+    {
+      "field": "ernStraPct5",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 5"
+    },
+    {
+      "field": "ernStraPct6",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 6"
+    },
+    {
+      "field": "ernStraPct7",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 7"
+    },
+    {
+      "field": "ernStraPct8",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 8"
+    },
+    {
+      "field": "ernStraPct9",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 9"
+    },
+    {
+      "field": "ernStraPct10",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 10"
+    },
+    {
+      "field": "ernStraPct11",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 11"
+    },
+    {
+      "field": "ernStraPct12",
+      "definition": " earn straddle price as a percent of the stock price for earnings date number 12"
+    },
+    {
+      "field": "ernEffct1",
+      "definition": "earn effect for earnings date number 1"
+    },
+    {
+      "field": "ernEffct2",
+      "definition": "earn effect for earnings date number 2"
+    },
+    {
+      "field": "ernEffct3",
+      "definition": "earn effect for earnings date number 3"
+    },
+    {
+      "field": "ernEffct4",
+      "definition": "earn effect for earnings date number 4"
+    },
+    {
+      "field": "ernEffct5",
+      "definition": "earn effect for earnings date number 5"
+    },
+    {
+      "field": "ernEffct6",
+      "definition": "earn effect for earnings date number 6"
+    },
+    {
+      "field": "ernEffct7",
+      "definition": "earn effect for earnings date number 7"
+    },
+    {
+      "field": "ernEffct8",
+      "definition": "earn effect for earnings date number 8"
+    },
+    {
+      "field": "ernEffct9",
+      "definition": "earn effect for earnings date number 9"
+    },
+    {
+      "field": "ernEffct10",
+      "definition": "earn effect for earnings date number 10"
+    },
+    {
+      "field": "ernEffct11",
+      "definition": "earn effect for earnings date number 11"
+    },
+    {
+      "field": "ernEffct12",
+      "definition": "earn effect for earnings date number 12"
+    },
+    {
+      "field": "orHv5d",
+      "definition": "5-day historical intraday volatility"
+    },
+    {
+      "field": "orHv10d",
+      "definition": "10-day historical intraday volatility"
+    },
+    {
+      "field": "orHv20d",
+      "definition": "20-day historical intraday volatility"
+    },
+    {
+      "field": "orHv60d",
+      "definition": "60-day historical intraday volatility"
+    },
+    {
+      "field": "orHv90d",
+      "definition": "90-day historical intraday volatility"
+    },
+    {
+      "field": "orHv120d",
+      "definition": "120-day historical intraday volatility"
+    },
+    {
+      "field": "orHv252d",
+      "definition": "252-day historical intraday volatility"
+    },
+    {
+      "field": "orHv500d",
+      "definition": "500-day historical intraday volatility"
+    },
+    {
+      "field": "orHv1000d",
+      "definition": "1000-day historical intraday volatility"
+    },
+    {
+      "field": "orHvXern5d",
+      "definition": " 5-day historical intraday volatility excluding day of and after earnings (5 observations less day of or day after earnings if applicable)"
+    },
+    {
+      "field": "orHvXern10d",
+      "definition": " 10-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern20d",
+      "definition": " 20-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern60d",
+      "definition": " 60-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern90d",
+      "definition": " 90-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern120d",
+      "definition": " 120-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern252d",
+      "definition": " 252-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern500d",
+      "definition": " 500-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern1000d",
+      "definition": " 1000-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHv5d",
+      "definition": "5-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv10d",
+      "definition": "10-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv20d",
+      "definition": "20-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv60d",
+      "definition": "60-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv90d",
+      "definition": "90-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv120d",
+      "definition": "120-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv252d",
+      "definition": "252-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv500d",
+      "definition": "500-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv1000d",
+      "definition": "1000-day historical close to close volatility"
+    },
+    {
+      "field": "clsHvXern5d",
+      "definition": " 5-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern10d",
+      "definition": " 10-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern20d",
+      "definition": " 20-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern60d",
+      "definition": " 60-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern90d",
+      "definition": " 90-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern120d",
+      "definition": " 120-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern252d",
+      "definition": " 252-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern500d",
+      "definition": " 500-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern1000d",
+      "definition": " 1000-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "iv10d",
+      "definition": "10 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv20d",
+      "definition": "20 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv30d",
+      "definition": "30 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv60d",
+      "definition": "60 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv90d",
+      "definition": "90 calendar day interpolated implied volatility"
+    },
+    {
+      "field": "iv6m",
+      "definition": "6 month interpolated implied volatility"
+    },
+    {
+      "field": "iv1yr",
+      "definition": "1 year interpolated implied volatility"
+    },
+    {
+      "field": "slope",
+      "definition": " put call slope at the interpolated 30 calendar days of the tangent at 50 delta"
+    },
+    {
+      "field": "fcstSlope",
+      "definition": "ORATS forecasted 30 calendar day put/call slope"
+    },
+    {
+      "field": "fcstErnEffct",
+      "definition": " ORATS forecasted earnings effect considers day of and day after earnings, seasonality, recentness, median and average of move divided by expected move"
+    },
+    {
+      "field": "absAvgErnMv",
+      "definition": " absolute average percent earnings move 12 observations at the time of the historical earnings announcement"
+    },
+    {
+      "field": "ernMvStdv",
+      "definition": "standard deviation of the 12 earnings moves absolute values"
+    },
+    {
+      "field": "impliedEe",
+      "definition": " The implied earnings effect (percentage of expected normal move) to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "impErnMv",
+      "definition": " percentage stock move in the implied earnings effect to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "impMth2ErnMv",
+      "definition": " percentage stock move in the implied earnings effect to make the best-fit term structure of the month implied volatilities"
+    },
+    {
+      "field": "fairVol90d",
+      "definition": "IV of the first earnings month"
+    },
+    {
+      "field": "fairXieeVol90d",
+      "definition": " smoothed term structure ex-earnings Ivs at the front earnings month plus the solved earnings effect"
+    },
+    {
+      "field": "fairMth2XieeVol90d",
+      "definition": " 30 calendar day interpolated implied volatility with earnings effect out plus the additional IV earnings effect from the first earnings month"
+    },
+    {
+      "field": "impErnMv90d",
+      "definition": " additional IV the front earnings month has over its ex-earnings IV"
+    },
+    {
+      "field": "impErnMvMth290d",
+      "definition": " additional IV the second earnings month has over its ex-earnings IV"
+    },
+    {
+      "field": "exErnIv10d",
+      "definition": " implied 10 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv20d",
+      "definition": " implied 20 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv30d",
+      "definition": " implied 30 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv60d",
+      "definition": " implied 60 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv90d",
+      "definition": " implied 90 calendar day interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv6m",
+      "definition": " implied 6 month interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "exErnIv1yr",
+      "definition": " implied 1 year interpolated implied volatility with earnings effect out"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Daily Price": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "clsPx",
+      "definition": "closing stock price adjusted for splits and dividends"
+    },
+    {
+      "field": "hiPx",
+      "definition": "high of day stock price adjusted for splits and dividends"
+    },
+    {
+      "field": "loPx",
+      "definition": "low of day stock price adjusted for splits and dividends"
+    },
+    {
+      "field": "open",
+      "definition": "opening stock price adjusted for splits and dividends"
+    },
+    {
+      "field": "stockVolume",
+      "definition": "total stock volume of the day adjusted for splits and dividends"
+    },
+    {
+      "field": "unadjClsPx",
+      "definition": "unadjusted closing stock price"
+    },
+    {
+      "field": "unadjHiPx",
+      "definition": "unadjusted high of day stock price"
+    },
+    {
+      "field": "unadjLoPx",
+      "definition": "unadjusted low of day stock price"
+    },
+    {
+      "field": "unadjOpen",
+      "definition": "unadjusted opening stock price"
+    },
+    {
+      "field": "unadjStockVolume",
+      "definition": "unadjusted total stock volume of the day"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Historical Volatility": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "orHv1d",
+      "definition": "1-day historical intraday volatility"
+    },
+    {
+      "field": "orHv5d",
+      "definition": "5-day historical intraday volatility"
+    },
+    {
+      "field": "orHv10d",
+      "definition": "10-day historical intraday volatility"
+    },
+    {
+      "field": "orHv20d",
+      "definition": "20-day historical intraday volatility"
+    },
+    {
+      "field": "orHv30d",
+      "definition": "30-day historical intraday volatility"
+    },
+    {
+      "field": "orHv60d",
+      "definition": "60-day historical intraday volatility"
+    },
+    {
+      "field": "orHv90d",
+      "definition": "90-day historical intraday volatility"
+    },
+    {
+      "field": "orHv100d",
+      "definition": "100-day historical intraday volatility"
+    },
+    {
+      "field": "orHv120d",
+      "definition": "120-day historical intraday volatility"
+    },
+    {
+      "field": "orHv252d",
+      "definition": "252-day historical intraday volatility"
+    },
+    {
+      "field": "orHv500d",
+      "definition": "500-day historical intraday volatility"
+    },
+    {
+      "field": "orHv1000d",
+      "definition": "1000-day historical intraday volatility"
+    },
+    {
+      "field": "clsHv5d",
+      "definition": "5-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv10d",
+      "definition": "10-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv20d",
+      "definition": "20-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv30d",
+      "definition": "30-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv60d",
+      "definition": "60-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv90d",
+      "definition": "90-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv100d",
+      "definition": "100-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv120d",
+      "definition": "120-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv252d",
+      "definition": "252-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv500d",
+      "definition": "500-day historical close to close volatility"
+    },
+    {
+      "field": "clsHv1000d",
+      "definition": "1000-day historical close to close volatility"
+    },
+    {
+      "field": "orHvXern5d",
+      "definition": " 5-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern10d",
+      "definition": " 10-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern20d",
+      "definition": " 20-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern30d",
+      "definition": " 30-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern60d",
+      "definition": " 460-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern90d",
+      "definition": " 90-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern100d",
+      "definition": " 100-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern120d",
+      "definition": " 120-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern252d",
+      "definition": " 252-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern500d",
+      "definition": " 500-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "orHvXern1000d",
+      "definition": " 1000-day historical intraday volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern5d",
+      "definition": " 5-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern10d",
+      "definition": " 10-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern20d",
+      "definition": " 20-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern30d",
+      "definition": " 30-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern60d",
+      "definition": " 60-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern90d",
+      "definition": " 90-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern100d",
+      "definition": " 100-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern120d",
+      "definition": " 120-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern252d",
+      "definition": " 252-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern500d",
+      "definition": " 500-day historical close to close volatility excluding day of and after earnings"
+    },
+    {
+      "field": "clsHvXern1000d",
+      "definition": " 1000-day historical close to close volatility excluding day of and after earnings"
+    }
+  ],
+  "Dividend History": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "exDate",
+      "definition": "ex-dividend date"
+    },
+    {
+      "field": "divAmt",
+      "definition": "dividend amount"
+    },
+    {
+      "field": "divFreq",
+      "definition": "dividend frequency per year"
+    },
+    {
+      "field": "declaredDate",
+      "definition": "declared dividend date"
+    }
+  ],
+  "Earnings History": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "earnDate",
+      "definition": "earnings date"
+    },
+    {
+      "field": "anncTod",
+      "definition": " time of day earnings released: Before=900, After=1630, During=1200, Unknown=2359"
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ],
+  "Stock Split History": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "splitDate",
+      "definition": "stock split date"
+    },
+    {
+      "field": "divisor",
+      "definition": "ratio of stock split"
+    }
+  ],
+  "IV Rank": [
+    {
+      "field": "ticker",
+      "definition": "underlying symbol"
+    },
+    {
+      "field": "tradeDate",
+      "definition": "trade date"
+    },
+    {
+      "field": "iv",
+      "definition": "implied volatility at 30 days interpolated"
+    },
+    {
+      "field": "ivRank1m",
+      "definition": " A measure of implied volatility vs its past 1 month values, but it looks only at the highest and lowest values. Formula is (Current IV - 1 month Low IV) / (1 month Max - 1 month Min)"
+    },
+    {
+      "field": "ivPct1m",
+      "definition": " A measure of implied volatility vs its past 1 month values. If IV percentile is 36% \u2013 It means that current IV value is higher than 36% of previous 1 month values (and lower than 64% of them)."
+    },
+    {
+      "field": "ivRank1y",
+      "definition": " A measure of implied volatility vs its 1 year past values, but it looks only at the highest and lowest values. Formula is (Current IV - 1 yr Low IV) / (1 yr Max - 1 yr Min)"
+    },
+    {
+      "field": "ivPct1y",
+      "definition": " A measure of implied volatility vs its past 1 year values. If IV percentile is 36% \u2013 It means that current IV value is higher than 36% of previous 1 year values (and lower than 64% of them)."
+    },
+    {
+      "field": "updatedAt",
+      "definition": "date and time of data updated"
+    }
+  ]
+}
