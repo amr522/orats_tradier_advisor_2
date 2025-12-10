@@ -8,11 +8,25 @@ const apiClient = axios.create({
   timeout: 30000,
 });
 
-type ApiError = {
+export type ApiError = {
   status?: number;
   message: string;
   source: string;
   raw?: any;
+};
+
+export type ProviderHealth = {
+  ok: boolean;
+  latency_ms: number | null;
+  error: string | null;
+};
+
+export type HealthStatus = {
+  orats: ProviderHealth;
+  tradier: ProviderHealth;
+  fred: ProviderHealth;
+  news: ProviderHealth;
+  llm: ProviderHealth;
 };
 
 const normalizeError = (error: any, source: string): ApiError => {
@@ -135,7 +149,7 @@ export const getControlStatus = async () => {
   }
 };
 
-export const getHealth = async () => {
+export const getHealth = async (): Promise<HealthStatus> => {
   try {
     const response = await apiClient.get('/control/health');
     return response.data;

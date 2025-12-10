@@ -61,14 +61,20 @@ def test_get_control_status(client):
 
 
 # Mock the advisor service for testing advisor endpoints
-@patch('app.api.v1.routes_advisor.get_most_recent_successful_scan')
-def test_get_advisor_trades(mock_get_scan, client):
+@patch('app.api.v1.endpoints.advisor.deps.get_advisor_service')
+def test_get_advisor_trades(mock_get_service, client):
     """Test getting advisor trades"""
-    # Mock the scan result to be None (no recent scan)
-    mock_get_scan.return_value = None
-    
+    mock_service = Mock()
+    mock_service.get_current_trades = AsyncMock(return_value={
+        "scan": None,
+        "trades": [],
+        "data_freshness": None,
+        "data_timestamp": None
+    })
+    mock_get_service.return_value = mock_service
+
     response = client.get("/api/v1/advisor/trades")
-    
+
     assert response.status_code == 200
     data = response.json()
     assert "scan" in data

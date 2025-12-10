@@ -38,19 +38,22 @@ import {
   getOpenPositions,
   getSymbols,
   getHealth,
+  HealthStatus,
 } from '../api/api';
-import { Trade, Position, Log, Symbol as SymbolType } from '../types/types';
+import { Trade, Position, Log, Symbol as SymbolType, ScanStatus } from '../types/types';
 
 interface DashboardProps {
   themeMode: 'dark' | 'light';
   onToggleTheme: () => void;
 }
 
+type Source = 'status' | 'health' | 'trades' | 'positions' | 'logs' | 'debug';
+
 type DashboardError = {
-  source: 'status' | 'health' | 'trades' | 'positions' | 'logs' | 'debug';
+  source: Source;
   message: string;
   status?: number;
-} | null;
+};
 
 const leveragedTickers = ['TQQQ', 'SQQQ', 'SPXL'];
 
@@ -63,38 +66,61 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
   const [includeLeveraged, setIncludeLeveraged] = useState<boolean>(true);
   const [maxTrades, setMaxTrades] = useState<number>(5);
   const [minConviction, setMinConviction] = useState<number>(70);
-  const [controlStatus, setControlStatus] = useState<any>(null);
-  const [health, setHealth] = useState<any>(null);
+  const [controlStatus, setControlStatus] = useState<ScanStatus | null>(null);
+  const [health, setHealth] = useState<HealthStatus | null>(null);
   const [debugResult, setDebugResult] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const [errors, setErrors] = useState<DashboardError[]>([]);
+  const [errorsBySource, setErrorsBySource] = useState<Record<Source, DashboardError | null>>({
+    status: null,
+    health: null,
+    trades: null,
+    positions: null,
+    logs: null,
+    debug: null,
+  });
 
-  const upsertError = (err: DashboardError) => {
-    setErrors((prev) => {
-      const filtered = prev.filter((e) => e?.source !== err.source);
-      return [...filtered, err];
-    });
-  };
+  const normalizeDashboardError = useCallback((err: any, source: Source): DashboardError => {
+    const message =
+      typeof err?.message === 'string'
+        ? err.message
+        : typeof err === 'string'
+          ? err
+          : 'Unknown error';
+    return {
+      source,
+      message,
+      status: err?.status,
+    };
+  }, []);
 
-  const clearError = (source: DashboardError['source']) => {
-    setErrors((prev) => prev.filter((e) => e?.source !== source));
-  };
+  const setErrorForSource = useCallback((source: Source, err: DashboardError | null) => {
+    setErrorsBySource((prev) => ({
+      ...prev,
+      [source]: err,
+    }));
+  }, []);
+
+  const captureError = useCallback(
+    (err: any, source: Source) => setErrorForSource(source, normalizeDashboardError(err, source)),
+    [normalizeDashboardError, setErrorForSource]
+  );
 
   const loadControl = async () => {
     try {
       const status = await getControlStatus();
       setControlStatus(status);
-      clearError('status');
+      setErrorForSource('status', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'status');
     }
 
     try {
       const healthRes = await getHealth();
       setHealth(healthRes);
-      clearError('health');
+      setErrorForSource('health', null);
     } catch (err: any) {
-      upsertError(err);
+      setHealth(null);
+      captureError(err, 'health');
     }
   };
 
@@ -121,21 +147,21 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
         data = data.filter((t) => selectedSymbols.includes(t.symbol));
       }
       setTrades(data);
-      clearError('trades');
+      setErrorForSource('trades', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'trades');
     } finally {
       setLoading(false);
     }
-  }, [includeLeveraged, maxTrades, minConviction, selectedSymbols]);
+  }, [includeLeveraged, maxTrades, minConviction, selectedSymbols, captureError, setErrorForSource]);
 
   const loadPositions = async () => {
     try {
       const res = await getOpenPositions({ include_closed: false });
       setPositions(res.positions || []);
-      clearError('positions');
+      setErrorForSource('positions', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'positions');
     }
   };
 
@@ -143,9 +169,9 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
     try {
       const res = await getRecentLogs({ limit: 20 });
       setLogs(res.logs || []);
-      clearError('logs');
+      setErrorForSource('logs', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'logs');
     }
   };
 
@@ -166,20 +192,20 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
   const handleToggleScan = async () => {
     try {
       const updated = await toggleScan(!(controlStatus?.scan_enabled));
-      setControlStatus((prev: any) => ({ ...(prev || {}), ...updated }));
-      clearError('status');
+      setControlStatus((prev) => ({ ...(prev || {}), ...updated } as ScanStatus));
+      setErrorForSource('status', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'status');
     }
   };
 
   const handlePanic = async () => {
     try {
       const updated = await togglePanic(!(controlStatus?.panic_mode));
-      setControlStatus((prev: any) => ({ ...(prev || {}), ...updated }));
-      clearError('status');
+      setControlStatus((prev) => ({ ...(prev || {}), ...updated } as ScanStatus));
+      setErrorForSource('status', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'status');
     }
   };
 
@@ -190,16 +216,18 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
         max_trades: maxTrades,
       });
       setDebugResult(res);
-      clearError('debug');
+      setErrorForSource('debug', null);
     } catch (err: any) {
-      upsertError(err);
+      captureError(err, 'debug');
     }
   };
 
   const filteredTrades = trades.filter((t) => t.conviction >= minConviction);
 
-  const globalNetworkError = errors.find(
-    (e) => e && (e.status === 0 || e.message.toLowerCase().includes('network error')),
+  const currentErrors = Object.values(errorsBySource).filter(Boolean) as DashboardError[];
+
+  const globalNetworkError = currentErrors.find(
+    (e) => e.status === 0 || e.message.toLowerCase().includes('network error'),
   );
 
   const convictionColor = (conviction: number) => {
@@ -217,7 +245,7 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
     <Box sx={{ flexGrow: 1, padding: 2 }}>
       {globalNetworkError && (
         <Alert severity="error" sx={{ mb: 2 }}>
-          Network error: {globalNetworkError.message}
+          Network error ({globalNetworkError.source}): {globalNetworkError.message}
         </Alert>
       )}
 
@@ -240,15 +268,26 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
           <Grid item xs={3}>
             <Typography variant="h6">Health</Typography>
             <Box>
-              {['orats', 'tradier', 'fred', 'news', 'llm'].map((key) => {
-                const entry = health ? (health as any)[key] : null;
+              {(['orats', 'tradier', 'fred', 'news', 'llm'] as Array<keyof HealthStatus>).map((key) => {
+                const entry = health?.[key];
                 const ok = entry?.ok;
-                const text = ok ? 'OK' : 'Fail';
-                const detail = entry?.error ? ` (${entry.error})` : '';
+                const color = ok === undefined ? 'text.secondary' : ok ? 'success.main' : 'error.main';
+                const text = ok === undefined ? 'Unknown' : ok ? 'OK' : 'Fail';
                 return (
-                  <Typography key={key} variant="caption" display="block" color={ok ? 'success.main' : 'error.main'}>
-                    {key.toUpperCase()}: {text}{detail}
-                  </Typography>
+                  <Box key={key} sx={{ mb: 0.5 }}>
+                    <Typography
+                      variant="caption"
+                      display="block"
+                      color={color}
+                    >
+                      {key.toUpperCase()}: {text}
+                    </Typography>
+                    {ok === false && entry?.error && (
+                      <Typography variant="caption" display="block" color="text.secondary">
+                        {entry.error}
+                      </Typography>
+                    )}
+                  </Box>
                 );
               })}
             </Box>
@@ -437,9 +476,9 @@ const DashboardPage: React.FC<DashboardProps> = ({ themeMode, onToggleTheme }) =
         </Grid>
       </Grid>
 
-      {errors.length > 0 && (
+      {currentErrors.length > 0 && (
         <Box sx={{ mt: 2 }}>
-          {errors.map((e, idx) => e && (
+          {currentErrors.map((e, idx) => (
             <Typography key={idx} variant="caption" display="block" color="error.main">
               [{e.source}] {e.status !== undefined ? `status ${e.status} – ` : ''}{e.message}
             </Typography>

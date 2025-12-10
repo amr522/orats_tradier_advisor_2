@@ -200,7 +200,6 @@ class OratsCoreSnapshot:
     confidence: Decimal
     px_cls: Decimal
     wks_next_ern: Optional[Decimal]
-    next_ern_tod: Optional[int]
     avg_opt_volu_20d_raw: int
     oi: int
     atm_iv_m1_raw: Decimal
@@ -211,16 +210,6 @@ class OratsCoreSnapshot:
     dt_ex_m3_raw: int
     atm_iv_m4_raw: Decimal
     dt_ex_m4_raw: int
-    stra_px_m1: Optional[Decimal]
-    stra_px_m2: Optional[Decimal]
-    smooth_stra_px_m1: Optional[Decimal]
-    smooth_str_px_m2: Optional[Decimal]
-    fcst_stra_px_m1: Optional[Decimal]
-    fcst_stra_px_m2: Optional[Decimal]
-    lo_strike_m1: Optional[Decimal]
-    hi_strike_m1: Optional[Decimal]
-    lo_strike_m2: Optional[Decimal]
-    hi_strike_m2: Optional[Decimal]
     or_hv_xern_5d: Decimal
     or_hv_xern_10d: Decimal
     or_hv_xern_20d: Decimal
@@ -267,6 +256,17 @@ class OratsCoreSnapshot:
     ex_ern_iv_6m: Decimal
     ex_ern_iv_1yr: Decimal
     updated_at: datetime
+    next_ern_tod: Optional[int] = None
+    stra_px_m1: Optional[Decimal] = None
+    stra_px_m2: Optional[Decimal] = None
+    smooth_stra_px_m1: Optional[Decimal] = None
+    smooth_str_px_m2: Optional[Decimal] = None
+    fcst_stra_px_m1: Optional[Decimal] = None
+    fcst_stra_px_m2: Optional[Decimal] = None
+    lo_strike_m1: Optional[Decimal] = None
+    hi_strike_m1: Optional[Decimal] = None
+    lo_strike_m2: Optional[Decimal] = None
+    hi_strike_m2: Optional[Decimal] = None
 
 
 @dataclass

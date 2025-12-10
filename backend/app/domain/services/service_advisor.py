@@ -1,3 +1,4 @@
+import logging
 from typing import List, Dict, Optional, Any
 from datetime import datetime, date
 from decimal import Decimal
@@ -13,6 +14,9 @@ from app.db.crud.crud_recommendations import (
 from app.db.crud.crud_symbols import get_active_symbols
 from app.utils.enums import StrategyType, Direction, SymbolType
 from app.domain.llm_mappers import map_features_to_llm_context
+
+
+logger = logging.getLogger(__name__)
 
 
 class AdvisorService:
@@ -189,6 +193,7 @@ class AdvisorService:
 
         except Exception as e:
             # Handle errors
+            logger.exception("Market scan failed", exc_info=e)
             scan.status = ScanStatus.FAILED.value
             scan.notes = f"Scan failed: {str(e)}"
             scan.completed_at = datetime.utcnow()
@@ -409,6 +414,7 @@ class AdvisorService:
                 sym_diag["features"] = self._serialize_feature_bundle(feature_bundle)
 
             except Exception as exc:  # noqa: BLE001
+                logger.exception("Failed building features for %s", ticker, exc_info=exc)
                 sym_diag["rejection_reasons"].append(f"exception: {exc}")
                 diagnostics["symbols"][ticker] = sym_diag
                 continue

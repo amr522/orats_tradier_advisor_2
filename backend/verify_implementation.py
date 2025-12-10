@@ -89,7 +89,8 @@ def verify_domain_only_logic():
     # Check API routes are thin
     api_files_with_logic = []
     
-    for api_file in (PROJ_ROOT / "app" / "api" / "v1").glob("routes_*.py"):
+    api_dir = PROJ_ROOT / "app" / "api" / "v1" / "endpoints"
+    for api_file in api_dir.glob("*.py"):
         with open(api_file, 'r') as f:
             content = f.read()
         
@@ -200,25 +201,27 @@ def verify_api_endpoints():
     print("=" * 80)
     
     # Check required route files exist
+    endpoints_dir = PROJ_ROOT / "app" / "api" / "v1" / "endpoints"
     required_route_files = [
-        "routes_advisor.py",
-        "routes_positions.py", 
-        "routes_settings.py",
-        "routes_logs.py",
-        "routes_control.py"
+        "advisor.py",
+        "positions.py", 
+        "settings.py",
+        "logs.py",
+        "control.py",
+        "exports.py",
     ]
     
     all_route_files_exist = True
     for file in required_route_files:
-        file_path = PROJ_ROOT / "app" / "api" / "v1" / file
+        file_path = endpoints_dir / file
         exists = file_path.exists()
         print(f"  {file}: {'✓' if exists else '✗'}")
         if not exists:
             all_route_files_exist = False
-    
+
     # Check for required endpoints in files (this is a simplified check)
     all_endpoints_exist = True
-    for route_file in (PROJ_ROOT / "app" / "api" / "v1").glob("routes_*.py"):
+    for route_file in endpoints_dir.glob("*.py"):
         with open(route_file, 'r') as f:
             content = f.read()
         
@@ -227,7 +230,7 @@ def verify_api_endpoints():
         has_critical_endpoints = False
         
         if "advisor" in file_name:
-            has_critical_endpoints = "GET" in content and "advisor" in content
+            has_critical_endpoints = "/trades" in content and "advisor" in content
         elif "positions" in file_name:
             has_critical_endpoints = "positions" in content
         elif "settings" in file_name:
@@ -236,7 +239,9 @@ def verify_api_endpoints():
             has_critical_endpoints = "logs" in content
         elif "control" in file_name:
             has_critical_endpoints = "control" in content or "status" in content or "panic" in content
-        
+        elif "exports" in file_name:
+            has_critical_endpoints = "exports" in content or "excel" in content
+
         if not has_critical_endpoints:
             print(f"  ✗ {file_name}: MISSING CRITICAL ENDPOINTS")
             all_endpoints_exist = False

@@ -33,13 +33,22 @@ class ORATSClient:
     def _auth_params(self) -> Dict[str, Any]:
         return {"token": self.api_key}
 
-    async def get_cores(self, ticker: str) -> List[Dict[str, Any]]:
+    async def get_cores(
+        self,
+        ticker: str,
+        as_of: Optional[datetime] = None,
+    ) -> List[Dict[str, Any]]:
         """
         Compatibility shim: datav2/live has no separate core endpoint; reuse summaries.
         """
         return await self.get_summaries(ticker)
 
-    async def get_summaries(self, ticker: Optional[str] = None, timeout: Optional[float] = None) -> List[Dict[str, Any]]:
+    async def get_summaries(
+        self,
+        ticker: Optional[str] = None,
+        as_of: Optional[datetime] = None,
+        timeout: Optional[float] = None,
+    ) -> List[Dict[str, Any]]:
         """
         Fetch live summaries for a ticker (or all tickers if none provided).
         """
@@ -90,12 +99,12 @@ class ORATSClient:
         response.raise_for_status()
         return response.json().get("data", [])
 
-    async def fetch_orats_data(self, ticker: str, date_str: Optional[str] = None) -> Dict[str, Any]:
+    async def fetch_orats_data(self, ticker: str, as_of: Optional[datetime] = None) -> Dict[str, Any]:
         """
         Fetch summaries, strikes, monies, and expirations for a ticker (concurrently).
         The legacy 'cores' payload is mapped to summaries for compatibility.
         """
-        summaries_task = self.get_summaries(ticker)
+        summaries_task = self.get_summaries(ticker, as_of=as_of)
         strikes_task = self.get_strikes(ticker)
         expirations_task = self.get_expirations(ticker)
         monies_task = self.get_monies_implied(ticker)
@@ -104,7 +113,7 @@ class ORATSClient:
             summaries_task, strikes_task, expirations_task, monies_task, return_exceptions=True
         )
 
-        results = {}
+        results: Dict[str, Any] = {}
         if not isinstance(summaries_data, Exception):
             results["summaries"] = summaries_data
             # Use summaries as the best available replacement for the old cores payload
@@ -115,30 +124,6 @@ class ORATSClient:
             results["expirations"] = expirations_data
         if not isinstance(monies_data, Exception):
             results["monies"] = monies_data
-
-        return results
-
-    async def fetch_orats_data(self, ticker: str, date_str: Optional[str] = None) -> Dict[str, Any]:
-        """
-        Fetch all necessary ORATS data for a ticker
-        """
-        # In a real implementation, we'd make these calls concurrently
-        cores_task = self.get_cores(ticker, date_str)
-        summaries_task = self.get_summaries(ticker, date_str)
-        strikes_task = self.get_strikes(ticker, date_str)
-
-        cores_data, summaries_data, strikes_data = await asyncio.gather(
-            cores_task, summaries_task, strikes_task, return_exceptions=True
-        )
-
-        # Handle any exceptions that occurred during the concurrent requests
-        results = {}
-        if not isinstance(cores_data, Exception):
-            results["cores"] = cores_data
-        if not isinstance(summaries_data, Exception):
-            results["summaries"] = summaries_data
-        if not isinstance(strikes_data, Exception):
-            results["strikes"] = strikes_data
 
         return results
 
@@ -198,6 +183,7 @@ class ORATSClient:
             deriv_fcst_inf=Decimal(str(core_data.get("derivFcstInf", 0))),
             mkt_width_vol=Decimal(str(core_data.get("mktWidthVol", 0))),
             mkt_width_vol_inf=Decimal(str(core_data.get("mktWidthVolInf", 0))),
+            rip=Decimal(str(core_data.get("rip", 0))),
             iv_earn_return=Decimal(str(core_data.get("ivEarnReturn", 0))),
             fcst_r2=Decimal(str(core_data.get("fcstR2", 0))),
             fcst_r2_imp=Decimal(str(core_data.get("fcstR2Imp", 0))),
@@ -327,7 +313,6 @@ class ORATSClient:
             cls_hv_xern_500d=Decimal(str(core_data.get("clsHvXern500d", 0))),
             cls_hv_xern_1000d=Decimal(str(core_data.get("clsHvXern1000d", 0))),
             iv_10d=Decimal(str(core_data.get("iv10d", 0))),
-            iv_20d_raw=Decimal(str(core_data.get("iv20d", 0))),
             iv_30d_raw=Decimal(str(core_data.get("iv30d", 0))),
             iv_60d_raw=Decimal(str(core_data.get("iv60d", 0))),
             iv_90d_raw=Decimal(str(core_data.get("iv90d", 0))),
